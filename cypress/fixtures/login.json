@@ -1,0 +1,14 @@
+{
+  "validUser": {
+    "email": "james@webb.com",
+    "password": "123456"
+  },
+  "invalidUser": {
+    "email": "invalid@test.com",
+    "password": "123456"
+  },
+  "invalidEmailUser": {
+    "email": "invalid-email-format",
+    "password": "teste123"
+  }
+}

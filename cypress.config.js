@@ -4,8 +4,7 @@ module.exports = defineConfig({
   allowCypressEnv: false,
 
   e2e: {
-    setupNodeEvents(on, config) {
+      baseUrl: 'https://compassuolfront.serverest.dev/',
       // implement node event listeners here
-    },
   },
 });

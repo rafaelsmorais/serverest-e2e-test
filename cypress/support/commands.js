@@ -23,3 +23,19 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+import { ELEMENTS } from "../e2e/elements/elements";
+
+Cypress.Commands.add('userLogin', (email, password, expectedStatus, expectedMessage) => {
+    cy.intercept('POST', '**/login').as('loginRequest');
+    cy.get(ELEMENTS.login.emailField).clear().type(email);
+    cy.get(ELEMENTS.login.passwordField).clear().type(password);
+    cy.get(ELEMENTS.login.loginButton).click();
+    if (expectedStatus) {
+        cy.wait('@loginRequest')
+            .its('response.statusCode')
+            .should('eq', expectedStatus);
+    }
+    if (expectedMessage) {
+        cy.contains(expectedMessage).should('be.visible');
+    }
+});
