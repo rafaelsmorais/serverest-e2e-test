@@ -47,7 +47,7 @@ describe('cadastro', () => {
     before(() => {
       cy.fixture('cadastro').then((data) => {
         const { userAlreadyExists } = data;
-        cy.addUser(userAlreadyExists.nome, userAlreadyExists.email, userAlreadyExists.password, false);
+        cy.postUser(userAlreadyExists.nome, userAlreadyExists.email, userAlreadyExists.password, false);
       })
     });
     it('usuário já cadastrado', () => {

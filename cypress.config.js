@@ -6,4 +6,7 @@ module.exports = defineConfig({
       baseUrl: 'https://compassuolfront.serverest.dev',
       // implement node event listeners here
   },
+  env: {
+    apiUrl: 'https://compassuol.serverest.dev'
+  }
 });

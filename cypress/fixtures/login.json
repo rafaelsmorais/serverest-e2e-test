@@ -1,7 +1,9 @@
 {
   "validUser": {
+    "name": "James Webb",
     "email": "james@webb.com",
-    "password": "123456"
+    "password": "123456",
+    "admin": false
   },
   "invalidUser": {
     "email": "invalid@test.com",
@@ -10,5 +12,10 @@
   "invalidEmailUser": {
     "email": "invalid-email-format",
     "password": "teste123"
-  }
+  },
+  "invalidFormatUser": {
+    "email": true,
+    "password": 123456
+  },
+  "invalidUserId": "0uxuPY0cbmQhpEii"
 }
