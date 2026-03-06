@@ -62,9 +62,9 @@ describe('cadastro', () => {
   after(() => {
     cy.fixture('cadastro').then((data) => {
       const { validNewUser, validAdminUser, userAlreadyExists } = data;
-      cy.deleteUser(validNewUser.email);
-      cy.deleteUser(validAdminUser.email);
-      cy.deleteUser(userAlreadyExists.email);
+      cy.deleteUserByEmail(validNewUser.email);
+      cy.deleteUserByEmail(validAdminUser.email);
+      cy.deleteUserByEmail(userAlreadyExists.email);
     })
   })
 })

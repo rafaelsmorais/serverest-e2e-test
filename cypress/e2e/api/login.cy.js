@@ -4,7 +4,7 @@ describe('POST /login', () => {
     before(() => {
         cy.fixture('login').then((data) => {
             const { validUser } = data;
-            cy.postUser(validUser.name, validUser.email, validUser.password, false);
+            cy.postUser(validUser.name, validUser.email, validUser.password, false, 201);
         })
     })
 
@@ -29,7 +29,7 @@ describe('POST /login', () => {
     after(() => {
         cy.fixture('login').then((data) => {
             const { validUser } = data;
-            cy.deleteUser(validUser.email);
+            cy.deleteUserByEmail(validUser.email);
         })
     })
 })

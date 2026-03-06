@@ -18,5 +18,30 @@
     "nome": "Existing User",
     "email": "existing@teste.com",
     "password": "existing123"
+  },
+  "validUpdateUser": {
+    "nome": "Updated User",
+    "email": "updated@teste.com",
+    "password": "updated123",
+    "admin": false
+  },
+  "invalidUserId": {
+    "id": "0uxuPY0cbmQhpEii",
+    "nome": "Id Inexistente",
+    "email": "id_inexistente@testador.com",
+    "password": "id_inexistente123",
+    "admin": false
+  },
+  "alreadyExistsEmail": {
+    "nome": "Already Exists Email",
+    "email": "fulano@cicrano.com",
+    "password": "alreadyexists123",
+    "admin": false
+  },
+  "userWithActiveCart": {
+    "nome": "User With Active Cart",
+    "email": "cart@teste.com",
+    "password": "cart123",
+    "admin": false
   }
 }

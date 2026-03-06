@@ -58,7 +58,20 @@ Cypress.Commands.add('getUserId', (email) => {
     });
 })
 
-Cypress.Commands.add('deleteUser', (email) => {
+Cypress.Commands.add('deleteUserById', (id, expectedStatus) => {
+    cy.api({
+        method: 'DELETE',
+        url: `${apiUrl}/usuarios/${id}`,
+        failOnStatusCode: false
+    }).then((response) => {
+        expect(response.status).to.eq(expectedStatus);
+        if (expectedStatus === 200) {
+            expect(response.body).to.have.property('message');
+        }
+    });
+});
+
+Cypress.Commands.add('deleteUserByEmail', (email) => {
     cy.api({
         method: 'GET',
         url: `${apiUrl}/usuarios?email=${email}`,
@@ -66,7 +79,6 @@ Cypress.Commands.add('deleteUser', (email) => {
     }).then((response) => {
         if (response.status === 200) {
             const userId = response.body.usuarios[0]._id;
-            console.log(`User ID:${userId}`);
             cy.api({
                 method: 'DELETE',
                 url: `${apiUrl}/usuarios/${userId}`
@@ -77,7 +89,7 @@ Cypress.Commands.add('deleteUser', (email) => {
     });
 });
 
-Cypress.Commands.add('postUser', (name, email, password, admin) => {
+Cypress.Commands.add('postUser', (name, email, password, admin, expectedStatus) => {
     cy.api({
         method: 'POST',
         url: `${apiUrl}/usuarios`,
@@ -89,7 +101,43 @@ Cypress.Commands.add('postUser', (name, email, password, admin) => {
             "administrador": `${admin}`
         }
     }).then((response) => {
-        expect(response.status).to.eq(201)
+        expect(response.status).to.eq(expectedStatus)
+        if (expectedStatus === 201) {
+            expect(response.body).to.have.property('message');
+            expect(response.body).to.have.property('_id');
+            expect(response.body.message).to.eq('Cadastro realizado com sucesso');
+        } else if (expectedStatus === 400) {
+            expect(response.body).to.have.property('message');
+            expect(response.body.message).to.eq('Este email já está sendo usado');
+        } else {
+            expect(response.body).to.have.property('message');
+        }
+    });
+})
+
+Cypress.Commands.add('putUser', (id, name, email, password, admin, expectedStatus) => {
+    cy.api({
+        method: 'PUT',
+        url: `${apiUrl}/usuarios/${id}`,
+        failOnStatusCode: false,
+        body: {
+            "nome": name,
+            "email": email,
+            "password": password,
+            "administrador": `${admin}`
+        }
+    }).then((response) => {
+        if (expectedStatus === 200) {
+            expect(response.status).to.eq(200);
+            expect(response.body).to.have.property('message');
+            expect(response.body.message).to.eq('Registro alterado com sucesso');
+        } else if (expectedStatus === 400) {
+            expect(response.status).to.eq(400);
+            expect(response.body).to.have.property('message');
+            expect(response.body.message).to.eq('Este email já está sendo usado');
+        } else {
+            expect(response.body).to.have.property('message');
+        }
     });
 })
 
@@ -117,5 +165,38 @@ Cypress.Commands.add('postLogin', (email, password, expectedStatus) => {
         } else {
             expect(response.body).to.have.property('message');
         }
+        return response.body.authorization;
     });
 })  
+
+Cypress.Commands.add('postCart', (token, productId, quantity) => {
+    cy.api({
+        method: 'POST',
+        url: `${apiUrl}/carrinhos`,
+        failOnStatusCode: false,
+        headers: {
+            'Authorization': `${token}`
+        },
+        body: {"produtos": [
+            {
+                "idProduto": productId,
+                "quantidade": quantity
+            }
+        ]}
+    }).then((response) => {
+        expect(response.status).to.eq(201);
+    })
+})
+
+Cypress.Commands.add('deleteCart', (token) => {
+    cy.api({
+        method: 'DELETE',
+        url: `${apiUrl}/carrinhos/cancelar-compra`,
+        failOnStatusCode: false,
+        headers: {
+            'Authorization': `${token}`
+        }
+    }).then((response) => {
+        expect(response.status).to.eq(200);
+    })
+})
