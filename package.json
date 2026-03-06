@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/rafaelsmorais/serverest-e2e-test#readme",
   "devDependencies": {
-    "cypress": "^15.11.0"
+    "cypress": "^15.11.0",
+    "cypress-plugin-api": "^2.11.2"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "validNewUser": {
+    "nome": "Fulano Cicrano",
+    "email": "fulano@cicrano.com",
+    "password": "123456"
+  },
+  "invalidEmailNewUser": {
+    "nome": "Invalid Email User",
+    "email": "invalid-email-format",
+    "password": "123456"
+  },
+  "validAdminUser": {
+    "nome": "Admin User",
+    "email": "admin@teste.com",
+    "password": "admin123"
+  },
+  "userAlreadyExists": {
+    "nome": "Existing User",
+    "email": "existing@teste.com",
+    "password": "existing123"
+  }
+}
